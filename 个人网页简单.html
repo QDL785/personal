@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>秦东林 · 国漫 & 乒乓 | 个人主页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background-color: #f0f8ff;
+            color: #1e2b3c;
+            line-height: 1.6;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px rgba(30, 100, 200, 0.08);
+            overflow: hidden;
+            border: 1px solid #c9e2ff;
+        }
+
+        /* 头部区域：蓝白基调 */
+        .header {
+            background: linear-gradient(145deg, #ffffff 0%, #e6f2ff 100%);
+            padding: 40px 40px 30px 40px;
+            border-bottom: 3px solid #1e6f9f;
+            position: relative;
+        }
+
+        .header-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .name-title h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: #0a4b78;
+            letter-spacing: 2px;
+            line-height: 1.2;
+            text-shadow: 2px 2px 0 #d4eaff;
+        }
+
+        .name-title .sub-tag {
+            display: inline-block;
+            background-color: #1e6f9f;
+            color: white;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 500;
+            margin-top: 10px;
+            box-shadow: 0 4px 8px rgba(30, 111, 159, 0.3);
+        }
+
+        .student-info {
+            background-color: white;
+            padding: 16px 28px;
+            border-radius: 60px;
+            box-shadow: 0 5px 15px rgba(30, 111, 159, 0.15);
+            border: 1px solid #b9d9ff;
+            font-size: 1.2rem;
+        }
+
+        .student-info span {
+            color: #0a4b78;
+            font-weight: 600;
+            margin: 0 4px;
+        }
+
+        .student-info i {
+            color: #1e6f9f;
+            margin-right: 8px;
+        }
+
+        /* 简介卡片 - 个人图片位置 */
+        .intro-quote {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 30px;
+            background: white;
+            border-radius: 48px;
+            padding: 25px 35px;
+            border: 1px solid #c1ddff;
+            align-items: center;
+        }
+
+        /* 个人图片样式 - 樊振东 */
+        .personal-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #1e6f9f;
+            box-shadow: 0 10px 20px #a3c6ff;
+            background: #e6f2ff;
+            flex-shrink: 0;
+        }
+
+        .quote-text {
+            flex: 1;
+            font-size: 1.3rem;
+            font-style: italic;
+            color: #2c3e50;
+            border-left: 5px solid #1e6f9f;
+            padding-left: 30px;
+            display: flex;
+            align-items: center;
+        }
+
+        .quote-text p {
+            max-width: 700px;
+        }
+
+        .quote-text strong {
+            color: #0a4b78;
+            font-weight: 700;
+        }
+
+        /* 百科风格信息栏 */
+        .info-bar {
+            display: flex;
+            flex-wrap: wrap;
+            background: #f3f9ff;
+            padding: 18px 35px;
+            border-bottom: 1px solid #cae0f0;
+            gap: 30px 50px;
+            font-size: 1rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: baseline;
+        }
+
+        .info-label {
+            font-weight: 400;
+            color: #46688a;
+            min-width: 70px;
+            border-right: 2px solid #b3d1ff;
+            padding-right: 12px;
+            margin-right: 12px;
+        }
+
+        .info-value {
+            font-weight: 600;
+            color: #0a4b78;
+        }
+
+        /* 主体两栏布局 */
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .left-column {
+            flex: 2;
+            min-width: 300px;
+            padding: 35px 30px;
+            background: white;
+        }
+
+        .right-column {
+            flex: 1.2;
+            min-width: 260px;
+            background: #f5faff;
+            padding: 35px 25px;
+            border-left: 1px solid #c5d9f0;
+        }
+
+        /* 国漫人物专区 */
+        .section-title {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #0a4b78;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            border-bottom: 3px solid #1e6f9f;
+            padding-bottom: 8px;
+        }
+
+        .section-title i {
+            margin-right: 15px;
+            font-size: 2rem;
+            font-style: normal;
+        }
+
+        .card-collection {
+            margin-bottom: 45px;
+        }
+
+        /* 层次一：顶流巨星 */
+        .tier-1 {
+            margin-bottom: 40px;
+        }
+
+        .tier-tag {
+            display: inline-block;
+            background: #1e6f9f;
+            color: white;
+            font-weight: 600;
+            padding: 5px 20px;
+            border-radius: 30px;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            border: 1px solid #7bb3e0;
+            box-shadow: 0 2px 6px rgba(30, 111, 159, 0.3);
+        }
+
+        .character-grid-1 {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .character-card-xl {
+            flex: 1 1 200px;
+            background: linear-gradient(145deg, #ffffff, #f0f8ff);
+            border-radius: 36px;
+            padding: 25px 15px 20px;
+            text-align: center;
+            box-shadow: 0 15px 25px rgba(30, 111, 159, 0.1);
+            border: 1px solid #b3d6ff;
+            transition: 0.25s ease;
+            cursor: pointer;
+        }
+
+        .character-card-xl:hover {
+            transform: translateY(-6px);
+            border-color: #1e6f9f;
+            box-shadow: 0 20px 30px rgba(30, 100, 180, 0.15);
+        }
+
+        /* 王林卡片 - 文字图标 */
+        .char-icon {
+            width: 110px;
+            height: 110px;
+            background: #0a4b78;
+            border-radius: 50%;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: white;
+            box-shadow: 0 8px 0 #07324f, 0 12px 20px #a3c6ff;
+        }
+
+        /* 萧炎卡片 - 嵌入本地图片 + 播放按钮覆盖 */
+        .char-image-xl {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            margin: 0 auto 12px;
+            object-fit: cover;
+            border: 4px solid #1e6f9f;
+            box-shadow: 0 8px 0 #0e4b6b, 0 12px 20px #a3c6ff;
+            background: #d4e4ff;
+            display: block;
+            position: relative;
+        }
+
+        .video-badge {
+            display: inline-block;
+            background: #1e6f9f;
+            color: white;
+            font-size: 0.9rem;
+            padding: 5px 15px;
+            border-radius: 30px;
+            margin-top: 8px;
+            border: 1px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .video-badge i {
+            margin-right: 4px;
+        }
+
+        .char-name {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0a4b78;
+            line-height: 1.2;
+        }
+
+        .char-from {
+            color: #517a9c;
+            font-size: 0.95rem;
+            background: #e2efff;
+            display: inline-block;
+            padding: 3px 15px;
+            border-radius: 30px;
+            margin-top: 10px;
+        }
+
+        /* 视频模态框 (点击后浮层播放) */
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .video-modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            width: 80%;
+            max-width: 800px;
+            background: #000;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 4px solid #1e6f9f;
+            box-shadow: 0 0 40px #1e6f9f;
+        }
+
+        .modal-video {
+            width: 100%;
+            height: auto;
+            max-height: 70vh;
+            display: block;
+        }
+
+        .close-modal {
+            margin-top: 20px;
+            background: #1e6f9f;
+            color: white;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 2px solid white;
+            transition: 0.2s;
+        }
+
+        .close-modal:hover {
+            background: #0a4b78;
+            transform: scale(1.05);
+        }
+
+        /* 层次二：当红主角 */
+        .tier-2 {
+            margin-bottom: 40px;
+        }
+
+        .character-grid-2 {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .character-card-lg {
+            flex: 1 1 160px;
+            background: white;
+            border-radius: 28px;
+            padding: 20px 10px;
+            border: 1px solid #b1cef0;
+            text-align: center;
+            box-shadow: 0 6px 12px rgba(60, 120, 200, 0.08);
+        }
+
+        .char-icon-md {
+            width: 85px;
+            height: 85px;
+            background: #0a4b78;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            color: white;
+            box-shadow: 0 5px 0 #07324f;
+        }
+
+        .char-name-md {
+            font-size: 1.6rem;
+            font-weight: 650;
+            color: #1a5e8c;
+        }
+
+        /* 层次三：人气新星 */
+        .tier-3 .character-grid-3 {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .character-card-sm {
+            flex: 1 1 120px;
+            background: #e8f2ff;
+            border-radius: 40px 40px 20px 20px;
+            padding: 18px 5px 12px;
+            border: 1px solid #99c4f0;
+            text-align: center;
+        }
+
+        .char-icon-sm {
+            width: 65px;
+            height: 65px;
+            background: #3680b3;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .char-name-sm {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #0a4b78;
+        }
+
+        /* 右侧栏：个人细节 + 乒乓球元素（业余选手） */
+        .info-card {
+            background: white;
+            border-radius: 30px;
+            padding: 25px 20px;
+            margin-bottom: 30px;
+            border: 1px solid #c7ddff;
+            box-shadow: 0 8px 16px #d9e9ff;
+        }
+
+        .info-card h3 {
+            color: #0a4b78;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            border-left: 8px solid #1e6f9f;
+            padding-left: 18px;
+        }
+
+        .hobby-list {
+            list-style: none;
+        }
+
+        .hobby-list li {
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+            background: #e6f0ff;
+            padding: 10px 18px;
+            border-radius: 50px;
+        }
+
+        .hobby-list li span:first-child {
+            background: #1e6f9f;
+            color: white;
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 1.2rem;
+        }
+
+        /* 乒乓球特色卡片 - 业余版 */
+        .pingpong-card {
+            background: linear-gradient(120deg, #e1efff, #ffffff);
+            border-radius: 24px;
+            padding: 18px;
+            margin: 20px 0;
+            border: 2px solid #1e6f9f;
+            text-align: center;
+        }
+
+        .pingpong-emoji {
+            font-size: 2.8rem;
+            margin-bottom: 8px;
+        }
+
+        .dyn-post {
+            background: #e8f1fa;
+            padding: 18px;
+            border-radius: 24px;
+            margin-bottom: 20px;
+            border: 1px dashed #1e6f9f;
+        }
+
+        .dyn-time {
+            color: #1a5b8a;
+            font-weight: 500;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .dyn-content {
+            font-size: 1rem;
+        }
+
+        .like-badge {
+            background: white;
+            border-radius: 30px;
+            padding: 6px 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #1e6f9f;
+            border: 1px solid #97c2f0;
+            margin-top: 10px;
+            font-size: 0.95rem;
+        }
+
+        /* 页脚 */
+        .footer {
+            background: #0a4b78;
+            color: #c9e1f5;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.95rem;
+            border-top: 5px solid #05314d;
+        }
+
+        .footer a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px dotted white;
+        }
+
+        /* 响应式 */
+        @media (max-width: 800px) {
+            .right-column {
+                border-left: none;
+                border-top: 2px solid #c5d9f0;
+            }
+            .header {
+                padding: 25px;
+            }
+            .name-title h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部区域 -->
+        <div class="header">
+            <div class="header-top">
+                <div class="name-title">
+                    <h1>秦东林</h1>
+                    <div class="sub-tag">川外 · 汉语国际教育 大三</div>
+                </div>
+                <div class="student-info">
+                    <i>🏓</i> 国漫 & 乒乓双修 <span>｜</span> 业余球迷 <span>｜</span> 王林萧炎粉丝
+                </div>
+            </div>
+
+            <!-- 简介卡片 - 个人图片（樊振东） -->
+            <div class="intro-quote">
+                <img src="file:///C:/Users/Administrator/Desktop/樊正东.webp" 
+                     alt="秦东林个人照片 - 樊振东" 
+                     class="personal-image"
+                     onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%231e6f9f%22/><text x=%2220%22 y=%2265%22 font-size=%2250%22 fill=%22white%22>🏓</text></svg>'">
+                
+                <div class="quote-text">
+                    <p>🌊 <strong>“国漫热血，乒乓修身”</strong> ｜ 课堂上传道授业，球台前挥拍自娱。 <br> 秦东林，川外汉语国际教育大三，把热爱融入生活。</p>
+                </div>
+            </div>
+
+            <!-- 百科风格信息条 -->
+            <div class="info-bar">
+                <div class="info-item"><span class="info-label">籍贯</span><span class="info-value">重庆 · 山城</span></div>
+                <div class="info-item"><span class="info-label">生日</span><span class="info-value">2003.10.01</span></div>
+                <div class="info-item"><span class="info-label">专业</span><span class="info-value">汉语国际教育</span></div>
+                <div class="info-item"><span class="info-label">最爱国漫</span><span class="info-value">《仙逆》《斗破》</span></div>
+            </div>
+        </div>
+
+        <!-- 主体部分 -->
+        <div class="main-content">
+            <!-- 左列：国漫人物展示区 -->
+            <div class="left-column">
+                <!-- 第一层：顶流 · 绝对主角 王林、萧炎（萧炎卡片带视频播放） -->
+                <div class="tier-1 card-collection">
+                    <div class="tier-tag">✨ 顶流 · 国漫双壁 ✨</div>
+                    <div class="character-grid-1">
+                        <!-- 王林 - 文字图标，出处《仙逆》 -->
+                        <div class="character-card-xl">
+                            <div class="char-icon">王</div>
+                            <div class="char-name">王林</div>
+                            <div class="char-from">《仙逆》</div>
+                        </div>
+                        
+                        <!-- 萧炎卡片 - 点击触发视频播放 -->
+                        <div class="character-card-xl" id="xiaoyanCard">
+                            <img src="file:///C:/Users/Administrator/Desktop/萧炎.jpg" 
+                                 alt="萧炎图片" 
+                                 class="char-image-xl"
+                                 onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22110%22 height=%22110%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%231e6f9f%22/><text x=%2230%22 y=%2270%22 font-size=%2250%22 fill=%22white%22>萧</text></svg>'; this.classList.add('char-icon');">
+                            <div class="char-name">萧炎</div>
+                            <div class="char-from">《斗破苍穹》</div>
+                            <div class="video-badge"><i>▶️</i> 点击播放精彩剪辑</div>
+                        </div>
+                    </div>
+                    <p style="color: #2c5b83; margin-top: 10px; font-weight: 300; text-align: center;">“我命由我不由天” · “三十年河东三十年河西”</p>
+                </div>
+
+                <!-- 第二层：当红主角 · 人气爆棚 -->
+                <div class="tier-2 card-collection">
+                    <div class="tier-tag" style="background: #2a79a7;">🔥 当红 · 超燃主角 🔥</div>
+                    <div class="character-grid-2">
+                        <div class="character-card-lg">
+                            <div class="char-icon-md">石</div>
+                            <div class="char-name-md">石昊</div>
+                            <div style="color:#366e96; font-size:0.9rem;">《完美世界》</div>
+                        </div>
+                        <div class="character-card-lg">
+                            <div class="char-icon-md">唐</div>
+                            <div class="char-name-md">唐三</div>
+                            <div style="color:#366e96; font-size:0.9rem;">《斗罗大陆》</div>
+                        </div>
+                        <div class="character-card-lg">
+                            <div class="char-icon-md">韩</div>
+                            <div class="char-name-md">韩立</div>
+                            <div style="color:#366e96; font-size:0.9rem;">《凡人修仙传》</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第三层：新星 · 潜力佳作 -->
+                <div class="tier-3 card-collection">
+                    <div class="tier-tag" style="background: #4793c0;">✨ 人气新星 · 未来可期 ✨</div>
+                    <div class="character-grid-3">
+                        <div class="character-card-sm">
+                            <div class="char-icon-sm">蓝</div>
+                            <div class="char-name-sm">蓝漠</div>
+                            <div style="font-size:0.75rem;">《蓝漠的花》</div>
+                        </div>
+                        <div class="character-card-sm">
+                            <div class="char-icon-sm">镜</div>
+                            <div class="char-name-sm">镜玄</div>
+                            <div style="font-size:0.75rem;">《眷思量》</div>
+                        </div>
+                        <div class="character-card-sm">
+                            <div class="char-icon-sm">涂</div>
+                            <div class="char-name-sm">涂山</div>
+                            <div style="font-size:0.75rem;">《狐妖小红娘》</div>
+                        </div>
+                        <div class="character-card-sm">
+                            <div class="char-icon-sm">叶</div>
+                            <div class="char-name-sm">叶凡</div>
+                            <div style="font-size:0.75rem;">《遮天》</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 一句话推荐 -->
+                <div style="margin-top: 30px; background: #daeafc; border-radius: 60px; padding: 18px 25px; color: #13456b; font-size: 1.1rem; border: 1px solid #8cb9e6;">
+                    📢 “王林的修仙意志（《仙逆》）、萧炎的永不言弃（《斗破》），就像乒乓球赛场的每分必争。点击萧炎卡片观看精彩剪辑！”
+                </div>
+            </div>
+
+            <!-- 右侧：个人信息 + 乒乓球爱好（业余选手） -->
+            <div class="right-column">
+                <div class="info-card">
+                    <h3>🏓 关于我 · 乒乓业余爱好者</h3>
+                    <ul class="hobby-list">
+                        <li><span>📖</span> 川外汉语国际教育 大三</li>
+                        <li><span>🏓</span> 乒乓球 · 业余球迷 (左手直拍)</li>
+                        <li><span>🎬</span> 每天看球 + 追番国漫</li>
+                        <li><span>✍️</span> 研究“国乒海外文化传播”课题</li>
+                    </ul>
+                    <!-- 乒乓球特色卡片 - 业余版 -->
+                    <div class="pingpong-card">
+                        <div class="pingpong-emoji">🏓✨</div>
+                        <p style="font-weight: 600; color: #0a4b78;">我的乒乓装备</p>
+                        <div style="display: flex; justify-content: center; gap: 15px; margin: 10px 0;">
+                            <span style="background:#1e6f9f; color:white; padding:4px 12px; border-radius: 30px;">狂飙3</span>
+                            <span style="background:#1e6f9f; color:white; padding:4px 12px; border-radius: 30px;">成品拍</span>
+                        </div>
+                        <p style="font-size:0.95rem;">业余爱好 · 最爱樊振东</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>📺 最近在追 & 乒乓日常</h3>
+                    <div style="margin-bottom: 15px; background: white; border-radius: 20px; padding: 12px;">
+                        <span style="background: #1e6f9f; color:white; padding:4px 12px; border-radius: 20px;">🔥 仙逆 · 年番</span>
+                        <p style="margin-top: 12px;">王林最新集 · 逆魔篇封神！</p>
+                    </div>
+                    <div style="margin-bottom: 15px; background: white; border-radius: 20px; padding: 12px;">
+                        <span style="background: #0a4b78; color:white; padding:4px 12px; border-radius: 20px;">🏓 WTT新加坡赛</span>
+                        <p style="margin-top: 12px;">国乒包揽五冠，看得热血沸腾！</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>📰 最新动态</h3>
+                    <div class="dyn-post">
+                        <div class="dyn-time">⏱️ 3月11日</div>
+                        <div class="dyn-content">小区乒乓赛赢了几局！用王林的“毅力”顶住赛点逆转。</div>
+                        <div class="like-badge">❤️ 乒乓&国漫  ·  41点赞</div>
+                    </div>
+                    <div class="dyn-post">
+                        <div class="dyn-time">⏱️ 3月9日</div>
+                        <div class="dyn-content">买了新拍，贴了蓝色胶皮，和主页配色一致了~</div>
+                        <div class="like-badge">❤️ 装备党  ·  22点赞</div>
+                    </div>
+                    <div class="dyn-post">
+                        <div class="dyn-time">⏱️ 3月5日</div>
+                        <div class="dyn-content">在留学生宿舍教老外打乒乓，顺便安利《仙逆》和《斗破》</div>
+                        <div class="like-badge">❤️ 文化传播  ·  33点赞</div>
+                    </div>
+                </div>
+
+                <!-- 加油小球风格（业余版） -->
+                <div style="background: white; border-radius: 60px; padding: 18px; text-align: center; border: 2px solid #79b0d6;">
+                    <span style="color: #0a4b78; font-weight: 700; font-size: 1.3rem;">🏓 今日练球 1.5小时 ✅</span>
+                    <div style="margin: 12px 0 8px; font-size: 2.2rem;">
+                        🏓🏓
+                    </div>
+                    <p style="color: #4f7da3;">业余爱好，快乐乒乓</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="footer">
+            <p>秦东林 · 川外汉语国际教育2023级 ｜ 国漫 & 乒乓球 · 个人主页</p>
+            <p style="margin-top: 5px; opacity: 0.9;">✨ 王林（仙逆）、萧炎（斗破） ｜ 蓝白之间 挥拍逐梦 ✨</p>
+            <p style="font-size: 0.8rem; margin-top: 12px;">⭐ 参考百度百科风格 · 蓝白主题 · 乒乓业余版</p>
+        </div>
+    </div>
+
+    <!-- 视频播放模态框 -->
+    <div class="video-modal" id="videoModal">
+        <div class="modal-content">
+            <video id="myVideo" class="modal-video" controls>
+                <source src="file:///C:/Users/Administrator/Desktop/萧炎.mp4" type="video/mp4">
+                您的浏览器不支持视频播放。
+            </video>
+        </div>
+        <button class="close-modal" id="closeModal">关闭视频</button>
+    </div>
+
+    <script>
+        // 获取元素
+        const xiaoyanCard = document.getElementById('xiaoyanCard');
+        const modal = document.getElementById('videoModal');
+        const closeBtn = document.getElementById('closeModal');
+        const video = document.getElementById('myVideo');
+
+        // 点击萧炎卡片：显示模态框并自动播放
+        xiaoyanCard.addEventListener('click', function() {
+            modal.classList.add('active');
+            video.play().catch(e => {
+                console.log("自动播放被浏览器阻止，需要用户手动播放");
+                // 静音尝试自动播放（部分浏览器策略）
+                video.muted = true;
+                video.play().then(() => {
+                    video.muted = false;
+                }).catch(err => {
+                    console.log("仍然无法自动播放，请用户点击播放按钮");
+                });
+            });
+        });
+
+        // 点击关闭按钮：隐藏模态框并暂停视频
+        closeBtn.addEventListener('click', function() {
+            modal.classList.remove('active');
+            video.pause();
+            video.currentTime = 0; // 重置到开头
+        });
+
+        // 点击模态框背景（非内容区域）也可关闭
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+                video.pause();
+                video.currentTime = 0;
+            }
+        });
+
+        // 处理视频加载失败的情况（本地路径问题）
+        video.addEventListener('error', function() {
+            console.log("视频加载失败，请检查路径：C:\\Users\\Administrator\\Desktop\\萧炎.mp4");
+            // 可以在这里提示用户，但保持简洁
+        });
+    </script>
+</body>
+</html>
